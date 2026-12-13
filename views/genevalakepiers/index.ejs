@@ -61,6 +61,9 @@
       data-initial-token="">
     </script>
     <script nonce=<%= nonce %> type="module">
+      import {
+        findClosestPointOnLine,
+      } from './j/mappingUtils.js'
       let page = 'index'
       const origin = '<%= origin %>'
       const jwtAccess = '<%= searchJwtAccess %>'     
@@ -119,9 +122,41 @@
         } 
         window.map = new mapkit.Map('map', opts)
         window.map.region = genevaBay
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition((position) => {
+            console.log('lake geneva, user location', position)
+            window.userLocation = position.coords
+          })
+        } else {
+          window.userLocation = false
+        }
+      }
+      async function getWalkingPathGeometry() {
+        try {
+          const opts = {
+            method: 'GET',
+            headers: {
+              Accept: 'application/json',
+              Authorization: `Bearer ${jwtAccess}`,
+            },
+          }
+          const request = new Request(`${origin}/mapkit/walking-path`, opts)
+          const response = await fetch(request)
+          console.log(response)
+          if (response.ok) {
+            const json = await response.json()
+            console.log('walking path geojson', json)
+            window.walkingPathGeojson = json 
+          } else {
+            window.walkingPathGeojson = false
+          }
+        } catch (e) {
+          console.error(e)
+        }
       }
       try {
         await main()
+        await getWalkingPathGeometry()
         async function showAllPiers() {
           try {
             const allPiers = await fetch(`${origin}/mapkit/allPiers`)
