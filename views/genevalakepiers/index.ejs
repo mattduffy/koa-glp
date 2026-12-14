@@ -63,6 +63,9 @@
     <script nonce=<%= nonce %> type="module">
       import {
         findClosestPointOnLine,
+        haversineMeters,
+        isWithinBounds,
+        nearestN,
       } from './j/mappingUtils.js'
       let page = 'index'
       const origin = '<%= origin %>'
@@ -122,14 +125,6 @@
         } 
         window.map = new mapkit.Map('map', opts)
         window.map.region = genevaBay
-        if (navigator.geolocation) {
-          navigator.geolocation.getCurrentPosition((position) => {
-            console.log('lake geneva, user location', position)
-            window.userLocation = position.coords
-          })
-        } else {
-          window.userLocation = false
-        }
       }
       async function getWalkingPathGeometry() {
         try {
@@ -142,21 +137,199 @@
           }
           const request = new Request(`${origin}/mapkit/walking-path`, opts)
           const response = await fetch(request)
-          console.log(response)
           if (response.ok) {
             const json = await response.json()
-            console.log('walking path geojson', json)
-            window.walkingPathGeojson = json 
+            // redis JSON.GET with '$' path wraps the document in an array.
+            const doc = Array.isArray(json) ? json[0] : json
+            window.walkingPathGeojson = doc
+            window.walkingPathCoords = doc?.features?.[0]?.geometry?.coordinates ?? false
           } else {
             window.walkingPathGeojson = false
+            window.walkingPathCoords = false
           }
         } catch (e) {
           console.error(e)
+          window.walkingPathGeojson = false
+          window.walkingPathCoords = false
         }
       }
+      function pierSubtitle(p) {
+        let subtitle = ' '
+        if (p.value.business !== '' && p.value.association === '') {
+          subtitle = p.value.business
+        }
+        if (p.value.association !== '' && p.value.business === '') {
+          subtitle = p.value.association
+        }
+        if (p.value.firstname !== '' && p.value.lastname !== '') {
+          subtitle = `${p.value.firstname} ${p.value.lastname}`
+        }
+        if (p.value.firstname !== '' && p.value.lastname === '') {
+          subtitle = p.value.firstname
+        }
+        if (p.value.firstname === '' && p.value.lastname !== '') {
+          subtitle = p.value.lastname
+        }
+        if (p.value.estateName !== '') subtitle = p.value.estateName
+        return subtitle
+      }
+      function buildPierAnnotation(p) {
+        const [pLon, pLat] = String(p.value.coords).split(',').map(parseFloat)
+        const annotationCallout = {
+          calloutLeftAccessoryForAnnotation: () => {
+            const accessoryViewLeft = document.createElement("div")
+            return accessoryViewLeft
+          },
+          calloutRightAccessoryForAnnotation: () => {
+            const accessoryViewRight = document.createElement("a")
+            accessoryViewRight.className = "right-accessory-view"
+            accessoryViewRight.href = `${origin}/pier/${p.value.pier}`
+            accessoryViewRight.target = "_self"
+            accessoryViewRight.textContent = "\u{24D8}"
+            return accessoryViewRight
+          }
+        }
+        const pierMarker = new window.mapkit.Coordinate(pLat, pLon)
+        const pierAnnotation = new window.mapkit.MarkerAnnotation(pierMarker)
+        pierAnnotation.title = `Pier ${p.value.pier}`
+        pierAnnotation.subtitle = pierSubtitle(p)
+        pierAnnotation.animates = true
+        pierAnnotation.color = "#4B93E0"
+        pierAnnotation.callout = annotationCallout
+        return pierAnnotation
+      }
+      async function locatePiers(longitude, latitude, radius, units) {
+        const response = await fetch(
+          `${origin}/mapkit/locate/${longitude}/${latitude}/${radius}/${units}`,
+          { headers: { Accept: 'application/json' } },
+        )
+        return response.json()
+      }
+
+      // --- User location along the walking path ---
+      const PATH_PROXIMITY_M = 10
+      const REQUERY_DISTANCE_M = 15
+      const PIER_RADIUS_M = 50
+      const PIER_RADIUS_FALLBACK_M = 150
+      let userAnnotation = null
+      let nearbyPierAnnotations = []
+      let lastQueryPoint = null
+      let queryInFlight = false
+      // True from when the user is first placed on the path until the map has
+      // been zoomed to fit them and their nearest piers.
+      let needsFit = false
+
+      function fitUserAndPiers() {
+        if (!needsFit || !userAnnotation) return
+        if (nearbyPierAnnotations.length === 0) return
+        needsFit = false
+        window.map.showItems([userAnnotation, ...nearbyPierAnnotations], {
+          animate: true,
+          padding: new window.mapkit.Padding(60, 40, 40, 40),
+          // Piers can be only a few meters apart; don't zoom in absurdly far.
+          minimumSpan: new window.mapkit.CoordinateSpan(0.0015, 0.0015),
+        })
+      }
+
+      function hideUserLocation() {
+        if (userAnnotation) {
+          window.map.removeAnnotation(userAnnotation)
+          userAnnotation = null
+        }
+      }
+      function showUserLocation(coords) {
+        const coordinate = new window.mapkit.Coordinate(coords.latitude, coords.longitude)
+        if (userAnnotation) {
+          userAnnotation.coordinate = coordinate
+          return
+        }
+        userAnnotation = new window.mapkit.MarkerAnnotation(coordinate)
+        userAnnotation.title = 'You are here'
+        userAnnotation.color = '#E0484B'
+        userAnnotation.glyphText = '\u{1F6B6}'
+        userAnnotation.displayPriority = window.mapkit.Annotation.DisplayPriority.Required
+        window.map.addAnnotation(userAnnotation)
+        // First time the user is placed on the path: animate the map to them,
+        // then zoom to fit them + nearest piers once those are loaded.
+        // Later position updates only move the marker, so the map doesn't
+        // fight the user if they pan away.
+        window.map.setCenterAnimated(coordinate, true)
+        needsFit = true
+      }
+      async function showNearestPiers(pathPoint) {
+        if (queryInFlight) return
+        if (lastQueryPoint && haversineMeters(
+          lastQueryPoint.latitude,
+          lastQueryPoint.longitude,
+          pathPoint.latitude,
+          pathPoint.longitude,
+        ) < REQUERY_DISTANCE_M) {
+          // Piers already shown for this spot (e.g. user stepped off and back
+          // onto the path); still zoom to them if needed.
+          fitUserAndPiers()
+          return
+        }
+        queryInFlight = true
+        try {
+          const lon = pathPoint.longitude.toFixed(7)
+          const lat = pathPoint.latitude.toFixed(7)
+          let results = await locatePiers(lon, lat, PIER_RADIUS_M, 'm')
+          if (!(results?.total >= 3)) {
+            results = await locatePiers(lon, lat, PIER_RADIUS_FALLBACK_M, 'm')
+          }
+          lastQueryPoint = pathPoint
+          if (!(results?.total > 0)) return
+          const closest = nearestN(pathPoint, results.documents, 3)
+          if (nearbyPierAnnotations.length > 0) {
+            window.map.removeAnnotations(nearbyPierAnnotations)
+          }
+          nearbyPierAnnotations = closest.map(buildPierAnnotation)
+          // Don't auto-select: a selected callout covers neighboring markers
+          // when piers are close together. Users can tap a marker for details.
+          window.map.addAnnotations(nearbyPierAnnotations)
+          fitUserAndPiers()
+        } catch (e) {
+          console.error(e)
+        } finally {
+          queryInFlight = false
+        }
+      }
+      function onPosition(position) {
+        const { coords } = position
+        window.userLocation = coords
+        if (!window.walkingPathCoords || !isWithinBounds(coords)) {
+          hideUserLocation()
+          return
+        }
+        const closest = findClosestPointOnLine(coords, window.walkingPathCoords)
+        const threshold = Math.max(PATH_PROXIMITY_M, coords.accuracy || 0)
+        if (!closest || closest.distance > threshold) {
+          hideUserLocation()
+          return
+        }
+        window.closestPathPoint = closest
+        showUserLocation(coords)
+        showNearestPiers(closest.point)
+      }
+      function watchUserLocation() {
+        if (!navigator.geolocation) {
+          window.userLocation = false
+          return
+        }
+        navigator.geolocation.watchPosition(
+          onPosition,
+          (err) => {
+            console.warn('geolocation error', err)
+            window.userLocation = false
+          },
+          { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 },
+        )
+      }
+
       try {
         await main()
         await getWalkingPathGeometry()
+        watchUserLocation()
         async function showAllPiers() {
           try {
             const allPiers = await fetch(`${origin}/mapkit/allPiers`)
@@ -190,66 +363,19 @@
           e.preventDefault()
           e.stopPropagation()
           const {latitude, longitude} = window.map.convertPointOnPageToCoordinate(e.pointOnPage)
-          // const coordinate = window.map.convertPointOnPageToCoordinate(e.pointOnPage)
           const defaultRadius = 50
           const defaultUnits = 'ft'
           console.log(
             `locate piers within ${defaultRadius} ${defaultUnits} `
               + `of coords: ${longitude}, ${latitude}`
           )
-          const results = await (await fetch(
-            `${origin}/mapkit/locate/${longitude}/${latitude}/${defaultRadius}/${defaultUnits}`
-          )).json()
+          const results = await locatePiers(longitude, latitude, defaultRadius, defaultUnits)
           console.log(results)
           if (results?.total > 0) {
             results.documents.forEach((p) => {
-              console.log(
-                `${p.value.pier}, ${p.value.coords}, `
-                  + `${p.value.estateName}, `
-                  + `${p.value.business}, `
-                  + `${p.value.association}`
-              )
-                let subtitle = ' '
-                if (p.value.business !== '' && p.value.association === '') {
-                  subtitle = p.value.business
-                }
-                if (p.value.association !== '' && p.value.business === '') {
-                  subtitle = p.value.association
-                }
-                if (p.value.firstname !== '' && p.value.lastname !== '') {
-                  subtitle = `${p.value.firstname} ${p.value.lastname}`
-                }
-                if (p.value.firstname !== '' && p.value.lastname === '') {
-                  subtitle = p.value.firstname
-                }
-                if (p.value.firstname === '' && p.value.lastname !== '') {
-                  subtitle = p.value.lastname
-                }
-                if (p.value.estateName !== '') subtitle = p.value.estateName
-                console.info(`subtitle: ${subtitle}`)
-                const annotationCallout = {
-                  calloutLeftAccessoryForAnnotation: () => {
-                    const accessoryViewLeft = document.createElement("div")
-                    return accessoryViewLeft
-                  },
-                  calloutRightAccessoryForAnnotation: () => {
-                    const accessoryViewRight = document.createElement("a")
-                    accessoryViewRight.className = "right-accessory-view"
-                    accessoryViewRight.href = `${origin}/pier/${p.value.pier}`
-                    accessoryViewRight.target = "_self"
-                    accessoryViewRight.textContent = "\u{24D8}"
-                    return accessoryViewRight
-                  }
-                }
-                const pierMarker = new window.mapkit.Coordinate(latitude, longitude)
-                const pierAnnotation = new window.mapkit.MarkerAnnotation(pierMarker)
-                pierAnnotation.title = `Pier ${p.value.pier}`
-                pierAnnotation.subtitle = subtitle 
-                pierAnnotation.animates = true
-                pierAnnotation.selected = true
-                pierAnnotation.color = "#4B93E0"
-                pierAnnotation.callout = annotationCallout
-                window.map.addAnnotation(pierAnnotation)
+              const pierAnnotation = buildPierAnnotation(p)
+              pierAnnotation.selected = true
+              window.map.addAnnotation(pierAnnotation)
             })
           }
         })
