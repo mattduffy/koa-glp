@@ -123,7 +123,7 @@
           <label for="valueSourceId">Source</label>
           <input id="valueSourceId" name="valueSource" type="text" size="30" maxlength="50" value="<%= pier.property?.value?.source %>" placeholder="Zillow"><br>
           <label for="valueZpidId">Zillow Property Id</label>
-          <input id="valueZpidId" name="zillowZpid" size="20" maxlength="30" value="<%= pier.property?.value?.zpid %>" placeholder="40743273_zpid" pattern="\d{1,9}_zpid"><br>
+          <input id="valueZpidId" name="zillowZpid" size="20" maxlength="30" value="<%= pier.property?.value?.zpid %>" placeholder="40743273_zpid" pattern="\d{1,10}_zpid"><br>
           <label for="valueLinkId">Link</label>
           <input id="valueLinkId" name="valueLink" type="url" placeholder="https://www.zillow.com/homedetails/W4411-N-Lake-Shore-Dr-Williams-Bay-WI-53191/40743273_zpid/" size="40" value="<%= pier.property?.value?.link%>"><br>
 
