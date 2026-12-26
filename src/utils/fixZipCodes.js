@@ -4,7 +4,6 @@
  * @summary The script to bulk delete keys from redis.
  * @file src/utils/fixZipCodes.js
  */
-/* eslint-disable import/no-extraneous-dependencies */
 import path from 'node:path'
 // import { writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
@@ -12,7 +11,6 @@ import * as dotenv from 'dotenv'
 import { Command } from 'commander'
 import { redis_single as redis } from '../daos/impl/redis/redis-single.js'
 import { _log, _error } from './logging.js'
-/* eslint-enable import/no-extraneous-dependencies */
 
 const log = _log.extend('utils:zip-codes')
 const error = _error.extend('utils:zip-codes')
