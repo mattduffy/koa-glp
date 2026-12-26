@@ -88,6 +88,9 @@
         <% if (pier.property?.address?.city !== undefined) { %>
           <li><%= pier.property.address.city %>, WI <%= pier.property.address?.zip %></li>
         <% } %>
+        <% if (pier.property.value.link !== undefined && pier.property.value.link !== '') { %>
+          <li><a class="external" href="<%= pier.property.value.link %>" target="_blank">See on <%= pier.property.value.source %></a></li>
+        <% } %>
       </ul>
       <h3 id="owners">Owners:</h3>
       <% if (pier?.owners?.members?.length < 1 || pier?.owners.length < 1) { %>

@@ -122,8 +122,10 @@
           <input id="valueId" name="value" type="text" size="20" maxlength="20" value="<%= pier.property?.value?.value %>" placeholder="$1,000,000"><br>
           <label for="valueSourceId">Source</label>
           <input id="valueSourceId" name="valueSource" type="text" size="30" maxlength="50" value="<%= pier.property?.value?.source %>" placeholder="Zillow"><br>
+          <label for="valueZpidId">Zillow Property Id</label>
+          <input id="valueZpidId" name="zillowZpid" size="20" maxlength="30" value="<%= pier.property?.value?.zpid %>" placeholder="40743273_zpid" pattern="\d{1,9}_zpid"><br>
           <label for="valueLinkId">Link</label>
-          <input id="valueLinkId" name="valueLink" type="url" placeholder="https://zillow.com/homedetails/W4411-N-Lake-Shore-Dr-Williams-Bay-WI-53191/40743273_zpid/" pattern="https://*" size="40" value="<%= pier.property?.value?.source %>"><br>
+          <input id="valueLinkId" name="valueLink" type="url" placeholder="https://www.zillow.com/homedetails/W4411-N-Lake-Shore-Dr-Williams-Bay-WI-53191/40743273_zpid/" size="40" value="<%= pier.property?.value?.link%>"><br>
 
         </fieldset>
         <fieldset id="pierOwnersId" name="pierOwners" form="pierEditId" class="edit_fieldset" title="Pier Owners">
@@ -299,6 +301,7 @@
       }
       const propertyValue = form['valueId']
       const propertyValueSource = form['valueSourceId']
+      const propertyValueZpid = form['valueZpidId']
       const propertyValueLink = form['valueLinkId']
       radio.forEach((r) => {
         r.addEventListener('change', radioSelection)
@@ -569,6 +572,7 @@
             value: propertyValue.value ?? null,
             source: propertyValueSource.value ?? null,
             link: propertyValueLink.value ?? null,
+            zpid: propertyValueZpid.value ?? null,
           }
           // console.log('value:', value)
           property.value = value 
@@ -612,7 +616,19 @@
           console.log(pier)
           return pier
         }
-
+        function buildZillowUrl(e) {
+          e.preventDefault()
+          e.stopPropagation()
+          const zpid = e.target.value
+          const street = document.querySelector('input#streetId').value
+          const city = document.querySelector('input#cityId').value
+          const state = 'WI'
+          const zip = document.querySelector('input#zipId').value
+          const address = `${street} ${city} ${state} ${zip}`.replaceAll(' ', '-')
+          const url = `https://www.zillow.com/homedetails/${address}/${zpid}/`
+          document.querySelector('input#valueLinkId').value = url
+        }
+        document.querySelector('input#valueZpidId').addEventListener('change', buildZillowUrl)
         function prepareNewImage() {
           const fileList = form['photo_0Id'].files
           if (arguments.length > 0) {
