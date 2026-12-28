@@ -1,7 +1,10 @@
 {
   "pier": "009",
   "version": "1",
-  "loc": "-88.445376,42.588992",
+  "loc": {
+    "longitude": -88.445376,
+    "latitude": 42.588992
+  },
   "geohash": "dp9473h4c70",
   "pluscode": "HHQ3+HRX Lake Geneva, Wisconsin",
   "public": 0,
@@ -22,8 +25,9 @@
     },
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/9-Hillside-Dr-Lake-Geneva-WI-53147/40769675_zpid/",
+      "zpid": "40769675_zpid"
     }
   },
   "owners": [
@@ -52,7 +56,6 @@
     }
   ],
   "updatedOn": [
-    "2025-10-15T03:10:12.745Z",
-    "2024-05-12T23:29:59.111Z"
+    "2026-12-25T23:55:18.760Z"
   ]
 }

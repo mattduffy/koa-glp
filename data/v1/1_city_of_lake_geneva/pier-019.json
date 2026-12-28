@@ -1,7 +1,10 @@
 {
   "pier": "019",
   "version": "1",
-  "loc": "-88.446627,42.587153",
+  "loc": {
+    "longitude": -88.446627,
+    "latitude": 42.587153
+  },
   "geohash": "dp9472g0hh0",
   "pluscode": "HHP3+V89 Lake Geneva, Wisconsin",
   "public": 0,
@@ -22,8 +25,9 @@
     },
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/1620-Lake-Shore-Dr-Lake-Geneva-WI-53147/40771230_zpid/",
+      "zpid": "40771230_zpid"
     }
   },
   "owners": [
@@ -52,7 +56,6 @@
     }
   ],
   "updatedOn": [
-    "2025-10-15T03:10:12.807Z",
-    "2024-05-12T23:48:18.184Z"
+    "2026-12-26T00:18:10.029Z"
   ]
 }

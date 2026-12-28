@@ -1,7 +1,10 @@
 {
   "pier": "013",
   "version": "1",
-  "loc": "-88.445751,42.588249",
+  "loc": {
+    "longitude": -88.445751,
+    "latitude": 42.588249
+  },
   "geohash": "dp9472gy890",
   "pluscode": "86JHHHQ3+7M",
   "public": 0,
@@ -15,15 +18,16 @@
     "isMarina": 0,
     "hasFood": 0,
     "address": {
-      "street": "",
+      "street": "1554 Lake Shore Dr",
       "city": "Lake Geneva",
       "state": "WI",
       "zip": "53147"
     },
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/1554-Lake-Shore-Dr-Lake-Geneva-WI-53147/40771242_zpid/",
+      "zpid": "40771242_zpid"
     }
   },
   "owners": [
@@ -52,7 +56,6 @@
     }
   ],
   "updatedOn": [
-    "2025-10-15T03:10:12.774Z",
-    "2024-05-12T23:36:46.750Z"
+    "2026-12-26T00:03:15.941Z"
   ]
 }

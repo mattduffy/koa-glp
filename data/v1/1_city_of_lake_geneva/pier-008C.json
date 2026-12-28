@@ -25,8 +25,9 @@
     },
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/8-Hillside-Dr-Lake-Geneva-WI-53147/40772572_zpid/",
+      "zpid": "40772572_zpid"
     }
   },
   "owners": [
@@ -55,6 +56,6 @@
     }
   ],
   "updatedOn": [
-    "2026-08-13T19:35:43.190Z"
+    "2026-12-25T23:51:04.820Z"
   ]
 }

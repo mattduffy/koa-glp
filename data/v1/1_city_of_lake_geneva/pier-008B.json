@@ -1,31 +1,40 @@
 {
   "pier": "008B",
-  "loc": "-88.445289,42.589504",
+  "version": "1",
+  "loc": {
+    "longitude": -88.445289,
+    "latitude": 42.589504
+  },
+  "geohash": "dp9473hjg60",
+  "pluscode": "HHQ3+RV4 Lake Geneva, Wisconsin",
+  "public": 0,
+  "bigSwimPier": 0,
   "property": {
     "association": "",
-    "established": "",
+    "established": null,
     "associationUrl": "",
     "tel": "",
+    "business": "",
+    "isMarina": 0,
+    "hasFood": 0,
     "address": {
       "street": "63 Hillside Dr",
       "city": "Lake Geneva",
       "state": "WI",
       "zip": "53147"
     },
-    "business": "",
-    "isMarina": 0,
-    "hasFood": 0,
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/63-Hillside-Dr-Lake-Geneva-WI-53147/40772571_zpid/",
+      "zpid": "40772571_zpid"
     }
   },
   "owners": [
     {
       "estateName": "",
-      "member": false,
       "membershipType": "Residential Non-member",
+      "member": false,
       "members": [
         {
           "t": "",
@@ -38,12 +47,7 @@
       ]
     }
   ],
-  "geohash": "dp9473hjg60",
-  "pluscode": "HHQ3+RV4 Lake Geneva, Wisconsin",
-  "public": 0,
-  "bigSwimPier": 0,
-  "version": 1,
   "updatedOn": [
-    "2025-10-15T03:10:12.735Z"
+    "2026-12-25T23:49:49.403Z"
   ]
 }

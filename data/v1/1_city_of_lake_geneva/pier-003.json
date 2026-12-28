@@ -1,7 +1,10 @@
 {
   "pier": "003",
   "version": "1",
-  "loc": "-88.443439,42.590371",
+  "loc": {
+    "longitude": -88.443439,
+    "latitude": 42.590371
+  },
   "geohash": "dp9473m6ys0",
   "pluscode": "HHR4+4JV Lake Geneva, Wisconsin",
   "public": 0,
@@ -22,8 +25,9 @@
     },
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/1310-W-Main-St-Lake-Geneva-WI-53147/40772576_zpid/",
+      "zpid": "40772576_zpid"
     }
   },
   "owners": [
@@ -52,7 +56,6 @@
     }
   ],
   "updatedOn": [
-    "2025-10-15T03:10:12.690Z",
-    "2024-05-12T23:25:38.354Z"
+    "2026-12-25T23:22:26.112Z"
   ]
 }

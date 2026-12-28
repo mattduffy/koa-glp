@@ -1,31 +1,40 @@
 {
   "pier": "014",
-  "loc": "-88.445879,42.588106",
+  "version": "1",
+  "loc": {
+    "longitude": -88.445879,
+    "latitude": 42.588106
+  },
+  "geohash": "dp9472gttw0",
+  "pluscode": "HHQ3+6JX Lake Geneva, Wisconsin",
+  "public": 0,
+  "bigSwimPier": 0,
   "property": {
     "association": "Lake Geneva Manor",
-    "established": "1924",
+    "established": 1924,
     "associationUrl": "",
     "tel": "",
+    "business": "",
+    "isMarina": 0,
+    "hasFood": 0,
     "address": {
       "street": "1562 Lake Shore Dr",
       "city": "Lake Geneva",
       "state": "WI",
       "zip": "53147"
     },
-    "business": "",
-    "isMarina": 0,
-    "hasFood": 0,
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/1562-Lake-Shore-Dr-Lake-Geneva-WI-53147/40771243_zpid/",
+      "zpid": "40771243_zpid"
     }
   },
   "owners": [
     {
       "estateName": "",
-      "member": false,
       "membershipType": "Residential Non-member",
+      "member": false,
       "members": [
         {
           "t": "",
@@ -38,12 +47,7 @@
       ]
     }
   ],
-  "geohash": "dp9472gttw0",
-  "pluscode": "HHQ3+6JX Lake Geneva, Wisconsin",
-  "public": 0,
-  "bigSwimPier": 0,
-  "version": 1,
   "updatedOn": [
-    "2025-10-15T03:10:12.781Z"
+    "2026-12-26T00:04:09.324Z"
   ]
 }

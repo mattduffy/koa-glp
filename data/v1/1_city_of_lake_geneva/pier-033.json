@@ -25,8 +25,9 @@
     },
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/837-Bayview-Dr-Lake-Geneva-WI-53147/40770642_zpid/",
+      "zpid": "40770642_zpid"
     }
   },
   "owners": [
@@ -55,6 +56,6 @@
     }
   ],
   "updatedOn": [
-    "2026-08-13T19:50:43.573Z"
+    "2026-12-26T01:06:42.188Z"
   ]
 }

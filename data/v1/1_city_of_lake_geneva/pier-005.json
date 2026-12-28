@@ -1,31 +1,40 @@
 {
   "pier": "005",
-  "loc": "-88.444049,42.590241",
+  "version": "1",
+  "loc": {
+    "longitude": -88.444049,
+    "latitude": 42.590241
+  },
+  "geohash": "dp9473m40k0",
+  "pluscode": "HHR4+39W Lake Geneva, Wisconsin",
+  "public": 0,
+  "bigSwimPier": 0,
   "property": {
     "association": "",
-    "established": "",
+    "established": null,
     "associationUrl": "",
     "tel": "",
+    "business": "",
+    "isMarina": 0,
+    "hasFood": 0,
     "address": {
       "street": "1322 W Main St",
       "city": "Lake Geneva",
       "state": "WI",
       "zip": "53147"
     },
-    "business": "",
-    "isMarina": 0,
-    "hasFood": 0,
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/1322-W-Main-St-Lake-Geneva-WI-53147/40772574_zpid/",
+      "zpid": "40772574_zpid"
     }
   },
   "owners": [
     {
       "estateName": "",
-      "member": true,
       "membershipType": "Donor",
+      "member": true,
       "members": [
         {
           "t": "",
@@ -38,12 +47,7 @@
       ]
     }
   ],
-  "geohash": "dp9473m40k0",
-  "pluscode": "HHR4+39W Lake Geneva, Wisconsin",
-  "public": 0,
-  "bigSwimPier": 0,
-  "version": 1,
   "updatedOn": [
-    "2025-10-15T03:10:12.705Z"
+    "2026-12-25T23:28:30.071Z"
   ]
 }

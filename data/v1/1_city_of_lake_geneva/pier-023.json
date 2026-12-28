@@ -25,8 +25,9 @@
     },
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/1644-Lake-Shore-Dr-Lake-Geneva-WI-53147/40771233_zpid/",
+      "zpid": "40771233_zpid"
     }
   },
   "owners": [
@@ -47,6 +48,6 @@
     }
   ],
   "updatedOn": [
-    "2026-08-13T19:45:45.541Z"
+    "2026-12-26T01:01:09.020Z"
   ]
 }

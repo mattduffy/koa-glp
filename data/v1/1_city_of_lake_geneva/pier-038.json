@@ -1,31 +1,40 @@
 {
   "pier": "038",
-  "loc": "-88.451323,42.581311",
+  "version": "1",
+  "loc": {
+    "longitude": -88.451323,
+    "latitude": 42.581311
+  },
+  "geohash": "dp945pxwng0",
+  "pluscode": "HGJX+GFF Lake Geneva, Wisconsin",
+  "public": 0,
+  "bigSwimPier": 0,
   "property": {
     "association": "Geneva Bay Estates",
-    "established": "1956",
+    "established": 1956,
     "associationUrl": "",
     "tel": "",
+    "business": "",
+    "isMarina": 0,
+    "hasFood": 0,
     "address": {
       "street": "927 Bayview Dr",
       "city": "Lake Geneva",
       "state": "WI",
       "zip": "53147"
     },
-    "business": "",
-    "isMarina": 0,
-    "hasFood": 0,
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/927-Bayview-Dr-Lake-Geneva-WI-53147/40770637_zpid/",
+      "zpid": "40770637_zpid"
     }
   },
   "owners": [
     {
       "estateName": "",
-      "member": false,
       "membershipType": "Residential Non-member",
+      "member": false,
       "members": [
         {
           "t": "",
@@ -38,12 +47,7 @@
       ]
     }
   ],
-  "geohash": "dp945pxwng0",
-  "pluscode": "HGJX+GFF Lake Geneva, Wisconsin",
-  "public": 0,
-  "bigSwimPier": 0,
-  "version": 1,
   "updatedOn": [
-    "2025-10-15T03:10:12.888Z"
+    "2026-12-26T01:20:20.991Z"
   ]
 }

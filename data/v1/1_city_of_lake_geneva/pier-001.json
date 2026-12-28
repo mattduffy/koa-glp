@@ -25,8 +25,9 @@
     },
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/1224-W-Main-St-Lake-Geneva-WI-53147/40772578_zpid/",
+      "zpid": "40772578_zpid"
     }
   },
   "owners": [
@@ -55,6 +56,6 @@
     }
   ],
   "updatedOn": [
-    "2026-10-25T19:25:11.028Z"
+    "2026-12-25T23:19:58.461Z"
   ]
 }

@@ -1,31 +1,40 @@
 {
   "pier": "005.5",
-  "loc": "-88.444278,42.590145",
+  "version": "1",
+  "loc": {
+    "longitude": -88.444278,
+    "latitude": 42.590145
+  },
+  "geohash": "dp9473kcdf0",
+  "pluscode": "HHR4+375 Lake Geneva, Wisconsin",
+  "public": 0,
+  "bigSwimPier": 0,
   "property": {
     "association": "",
-    "established": "",
+    "established": null,
     "associationUrl": "",
     "tel": "",
+    "business": "",
+    "isMarina": 0,
+    "hasFood": 0,
     "address": {
       "street": "1334 W Main St",
       "city": "Lake Geneva",
       "state": "WI",
       "zip": "53147"
     },
-    "business": "",
-    "isMarina": 0,
-    "hasFood": 0,
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/1334-W-Main-St-Lake-Geneva-WI-53147/40772575_zpid/",
+      "zpid": "40772575_zpid"
     }
   },
   "owners": [
     {
       "estateName": "Starboard Property",
-      "member": true,
       "membershipType": "Donor",
+      "member": true,
       "members": [
         {
           "t": "",
@@ -46,12 +55,7 @@
       ]
     }
   ],
-  "geohash": "dp9473kcdf0",
-  "pluscode": "HHR4+375 Lake Geneva, Wisconsin",
-  "public": 0,
-  "bigSwimPier": 0,
-  "version": 1,
   "updatedOn": [
-    "2025-10-15T03:10:12.699Z"
+    "2026-12-25T23:31:13.868Z"
   ]
 }

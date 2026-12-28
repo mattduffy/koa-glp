@@ -1,7 +1,10 @@
 {
   "pier": "010",
   "version": "1",
-  "loc": "-88.445477,42.58866",
+  "loc": {
+    "longitude": -88.445477,
+    "latitude": 42.58866
+  },
   "geohash": "dp94735bzj0",
   "pluscode": "HHQ3+FR6 Lake Geneva, Wisconsin",
   "public": 0,
@@ -22,8 +25,9 @@
     },
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/1530-Lake-Shore-Dr-Lake-Geneva-WI-53147/40771239_zpid/",
+      "zpid": "40771239_zpid"
     }
   },
   "owners": [
@@ -44,7 +48,6 @@
     }
   ],
   "updatedOn": [
-    "2025-10-15T03:10:12.759Z",
-    "2024-05-12T23:32:46.207Z"
+    "2026-12-25T23:59:08.454Z"
   ]
 }

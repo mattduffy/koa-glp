@@ -1,7 +1,10 @@
 {
   "pier": "022",
   "version": "1",
-  "loc": "-88.447141,42.586575",
+  "loc": {
+    "longitude": -88.447141,
+    "latitude": 42.586575
+  },
   "geohash": "dp9472dub00",
   "pluscode": "86JHHHP3+J4",
   "public": 0,
@@ -15,15 +18,16 @@
     "isMarina": 0,
     "hasFood": 0,
     "address": {
-      "street": "",
+      "street": "1640 Lake Shore Dr",
       "city": "Lake Geneva",
       "state": "WI",
       "zip": "53147"
     },
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/1640-Lake-Shore-Dr-Lake-Geneva-WI-53147/40771232_zpid/",
+      "zpid": "40771232_zpid"
     }
   },
   "owners": [
@@ -44,7 +48,6 @@
     }
   ],
   "updatedOn": [
-    "2025-10-15T03:10:12.826Z",
-    "2023-11-12T00:18:05.819Z"
+    "2026-12-26T00:59:59.199Z"
   ]
 }
