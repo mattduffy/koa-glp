@@ -1,31 +1,40 @@
 {
   "pier": "071",
-  "loc": "-88.479117,42.571857",
+  "version": "1",
+  "loc": {
+    "longitude": -88.479117,
+    "latitude": 42.571857
+  },
+  "geohash": "dp944tgrp10",
+  "pluscode": "HGCC+P9R Lake Geneva, Wisconsin",
+  "public": 0,
+  "bigSwimPier": 0,
   "property": {
     "association": "The Folly",
-    "established": "",
+    "established": null,
     "associationUrl": "",
     "tel": "",
+    "business": "",
+    "isMarina": 0,
+    "hasFood": 0,
     "address": {
       "street": "N2290 Folly Ln",
       "city": "Lake Geneva",
       "state": "WI",
       "zip": "53147"
     },
-    "business": "",
-    "isMarina": 0,
-    "hasFood": 0,
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/N2290-Folly-Ln-Lake-Geneva-WI-53147/244943699_zpid/",
+      "zpid": "244943699_zpid"
     }
   },
   "owners": [
     {
       "estateName": "",
-      "member": true,
       "membershipType": "Regular",
+      "member": true,
       "members": [
         {
           "t": "",
@@ -46,12 +55,7 @@
       ]
     }
   ],
-  "geohash": "dp944tgrp10",
-  "pluscode": "HGCC+P9R Lake Geneva, Wisconsin",
-  "public": 0,
-  "bigSwimPier": 0,
-  "version": 1,
   "updatedOn": [
-    "2025-10-17T03:31:30.876Z"
+    "2026-12-26T03:01:53.162Z"
   ]
 }

@@ -1,31 +1,40 @@
 {
   "pier": "045",
-  "loc": "-88.456434,42.579043",
+  "version": "1",
+  "loc": {
+    "longitude": -88.456434,
+    "latitude": 42.579043
+  },
+  "geohash": "dp945p7bzs0",
+  "pluscode": "HGHV+JC8 Lake Geneva, Wisconsin",
+  "public": 0,
+  "bigSwimPier": 0,
   "property": {
     "association": "",
-    "established": "",
+    "established": null,
     "associationUrl": "",
     "tel": "",
+    "business": "",
+    "isMarina": 0,
+    "hasFood": 0,
     "address": {
       "street": "W3191 Snake Rd",
       "city": "Lake Geneva",
       "state": "WI",
       "zip": "53147"
     },
-    "business": "",
-    "isMarina": 0,
-    "hasFood": 0,
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/W3191-Snake-Rd-Lake-Geneva-WI-53147/40742224_zpid/",
+      "zpid": "40742224_zpid"
     }
   },
   "owners": [
     {
       "estateName": "",
-      "member": false,
       "membershipType": "Residential Non-member",
+      "member": false,
       "members": [
         {
           "t": "",
@@ -38,12 +47,7 @@
       ]
     }
   ],
-  "geohash": "dp945p7bzs0",
-  "pluscode": "HGHV+JC8 Lake Geneva, Wisconsin",
-  "public": 0,
-  "bigSwimPier": 0,
-  "version": 1,
   "updatedOn": [
-    "2025-10-17T03:31:30.766Z"
+    "2026-12-26T01:48:11.572Z"
   ]
 }

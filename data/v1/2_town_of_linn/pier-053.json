@@ -1,31 +1,40 @@
 {
   "pier": "053",
-  "loc": "-88.464916,42.575978",
+  "version": "1",
+  "loc": {
+    "longitude": -88.462421,
+    "latitude": 42.576344
+  },
+  "geohash": "dp944yz9hj0",
+  "pluscode": "86JHHGGQ+G2",
+  "public": 0,
+  "bigSwimPier": 0,
   "property": {
     "association": "",
-    "established": "",
+    "established": null,
     "associationUrl": "",
     "tel": "",
+    "business": "",
+    "isMarina": 0,
+    "hasFood": 0,
     "address": {
-      "street": "",
+      "street": "W3263 Snake Rd",
       "city": "Lake Geneva",
       "state": "WI",
       "zip": "53147"
     },
-    "business": "",
-    "isMarina": 0,
-    "hasFood": 0,
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/W3263-Snake-Rd-Lake-Geneva-WI-53147/54849392_zpid/",
+      "zpid": "54849392_zpid"
     }
   },
   "owners": [
     {
       "estateName": "Boathouse",
-      "member": true,
       "membershipType": "Benefactor",
+      "member": true,
       "members": [
         {
           "t": "",
@@ -38,12 +47,7 @@
       ]
     }
   ],
-  "geohash": "dp944ytz410",
-  "pluscode": "HGGP+92W Lake Geneva, Wisconsin",
-  "public": 0,
-  "bigSwimPier": 0,
-  "version": 1,
   "updatedOn": [
-    "2025-10-17T03:31:30.797Z"
+    "2026-12-26T02:16:36.088Z"
   ]
 }

@@ -1,31 +1,40 @@
 {
   "pier": "157",
-  "loc": "-88.512839,42.574545",
+  "version": "1",
+  "loc": {
+    "longitude": -88.512839,
+    "latitude": 42.574545
+  },
+  "geohash": "dp941y6ytq0",
+  "pluscode": "HFFP+RV7 Williams Bay, Wisconsin",
+  "public": 0,
+  "bigSwimPier": 0,
   "property": {
     "association": "",
-    "established": "",
+    "established": null,
     "associationUrl": "",
     "tel": "",
+    "business": "",
+    "isMarina": 0,
+    "hasFood": 0,
     "address": {
       "street": "W4345 N Lake Shore Dr",
       "city": "Lake Geneva",
       "state": "WI",
       "zip": "53147"
     },
-    "business": "",
-    "isMarina": 0,
-    "hasFood": 0,
     "value": {
       "value": "",
       "source": "",
-      "link": ""
+      "link": "https://www.zillow.com/homedetails/W4345-N-Lake-Shore-Dr-Lake-Geneva-WI-53191/40743269_zpid/",
+      "zpid": ""
     }
   },
   "owners": [
     {
       "estateName": "",
-      "member": false,
       "membershipType": "Residential Non-member",
+      "member": false,
       "members": [
         {
           "t": "",
@@ -46,12 +55,7 @@
       ]
     }
   ],
-  "geohash": "dp941y6ytq0",
-  "pluscode": "HFFP+RV7 Williams Bay, Wisconsin",
-  "public": 0,
-  "bigSwimPier": 0,
-  "version": 1,
   "updatedOn": [
-    "2025-10-17T03:31:31.276Z"
+    "2026-12-25T23:09:58.333Z"
   ]
 }

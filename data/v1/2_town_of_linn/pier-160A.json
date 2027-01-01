@@ -19,14 +19,15 @@
     "hasFood": 0,
     "address": {
       "street": "W4411 N Lake Shore Dr",
-      "city": "Lake Geneva",
+      "city": "Williams Bay",
       "state": "WI",
       "zip": "53147"
     },
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/W4411-N-Lake-Shore-Dr-Williams-Bay-WI-53147/40743273_zpid/",
+      "zpid": "40743273_zpid"
     }
   },
   "owners": [
@@ -55,6 +56,6 @@
     }
   ],
   "updatedOn": [
-    "2026-06-12T19:15:11.512Z"
+    "2026-12-25T22:45:32.114Z"
   ]
 }

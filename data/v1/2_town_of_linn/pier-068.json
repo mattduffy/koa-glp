@@ -1,7 +1,10 @@
 {
   "pier": "068",
   "version": "1",
-  "loc": "-88.47651,42.572389",
+  "loc": {
+    "longitude": -88.47651,
+    "latitude": 42.572389
+  },
   "geohash": "dp944wj65u0",
   "pluscode": "HGCF+W8V Lake Geneva, Wisconsin",
   "public": 0,
@@ -22,8 +25,9 @@
     },
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/W3577-Snake-Rd-Lake-Geneva-WI-53147/40742857_zpid/",
+      "zpid": "40742857_zpid"
     }
   },
   "owners": [
@@ -52,7 +56,6 @@
     }
   ],
   "updatedOn": [
-    "2025-10-17T03:31:30.867Z",
-    "2024-05-13T00:08:52.124Z"
+    "2026-12-26T02:59:18.081Z"
   ]
 }

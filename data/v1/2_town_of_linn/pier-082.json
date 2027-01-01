@@ -1,31 +1,40 @@
 {
   "pier": "082",
-  "loc": "-88.484686,42.57096",
+  "version": "1",
+  "loc": {
+    "longitude": -88.484686,
+    "latitude": 42.57096
+  },
+  "geohash": "dp944mz3v60",
+  "pluscode": "HGC8+94P Lake Geneva, Wisconsin",
+  "public": 0,
+  "bigSwimPier": 0,
   "property": {
     "association": "Bonnie Brae",
-    "established": "1916",
+    "established": 1916,
     "associationUrl": "",
     "tel": "",
+    "business": "",
+    "isMarina": 0,
+    "hasFood": 0,
     "address": {
-      "street": "N2263 Bonnie Brae Ln",
+      "street": "N2009 N Lake Shore Dr",
       "city": "Lake Geneva",
       "state": "WI",
       "zip": "53147"
     },
-    "business": "",
-    "isMarina": 0,
-    "hasFood": 0,
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/N2009-N-Lake-Shore-Dr-Lake-Geneva-WI-53147/40731683_zpid/",
+      "zpid": "40731683_zpid"
     }
   },
   "owners": [
     {
       "estateName": "Nebel North",
-      "member": true,
       "membershipType": "Benefactor",
+      "member": true,
       "members": [
         {
           "t": "",
@@ -46,12 +55,7 @@
       ]
     }
   ],
-  "geohash": "dp944mz3v60",
-  "pluscode": "HGC8+94P Lake Geneva, Wisconsin",
-  "public": 0,
-  "bigSwimPier": 0,
-  "version": 1,
   "updatedOn": [
-    "2025-10-17T03:31:30.939Z"
+    "2026-12-26T03:45:44.883Z"
   ]
 }

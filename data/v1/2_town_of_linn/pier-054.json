@@ -1,31 +1,40 @@
 {
   "pier": "054",
-  "loc": "-88.464947,42.575889",
+  "version": "1",
+  "loc": {
+    "longitude": -88.46349,
+    "latitude": 42.576264
+  },
+  "geohash": "dp944yyber0",
+  "pluscode": "86JHHGGP+GJ",
+  "public": 0,
+  "bigSwimPier": 0,
   "property": {
     "association": "",
-    "established": "",
+    "established": null,
     "associationUrl": "",
     "tel": "",
+    "business": "",
+    "isMarina": 0,
+    "hasFood": 0,
     "address": {
-      "street": "",
+      "street": "W3303 Snake Rd",
       "city": "Lake Geneva",
       "state": "WI",
       "zip": "53147"
     },
-    "business": "",
-    "isMarina": 0,
-    "hasFood": 0,
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/W3303-Snake-Rd-Lake-Geneva-WI-53147/68514779_zpid/",
+      "zpid": "68514779_zpid"
     }
   },
   "owners": [
     {
       "estateName": "Lakewood",
-      "member": true,
       "membershipType": "Benefactor",
+      "member": true,
       "members": [
         {
           "t": "",
@@ -38,12 +47,7 @@
       ]
     }
   ],
-  "geohash": "dp944yty930",
-  "pluscode": "HGGP+923 Lake Geneva, Wisconsin",
-  "public": 0,
-  "bigSwimPier": 0,
-  "version": 1,
   "updatedOn": [
-    "2025-10-17T03:31:30.810Z"
+    "2026-12-26T02:18:08.190Z"
   ]
 }

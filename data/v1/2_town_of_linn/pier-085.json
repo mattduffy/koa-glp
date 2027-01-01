@@ -1,31 +1,40 @@
 {
   "pier": "085",
-  "loc": "-88.486162,42.571343",
+  "version": "1",
+  "loc": {
+    "longitude": -88.486162,
+    "latitude": 42.571343
+  },
+  "geohash": "dp944myk4c0",
+  "pluscode": "HGC7+GGP Lake Geneva, Wisconsin",
+  "public": 0,
+  "bigSwimPier": 0,
   "property": {
     "association": "Alta Vista",
-    "established": "1954",
+    "established": 1954,
     "associationUrl": "",
     "tel": "",
+    "business": "",
+    "isMarina": 0,
+    "hasFood": 0,
     "address": {
       "street": "N2206 Alta Vista Dr",
       "city": "Lake Geneva",
       "state": "WI",
       "zip": "53147"
     },
-    "business": "",
-    "isMarina": 0,
-    "hasFood": 0,
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/N2206-Alta-Vista-Dr-Lake-Geneva-WI-53147/210432573_zpid/",
+      "zpid": "210432573_zpid"
     }
   },
   "owners": [
     {
       "estateName": "",
-      "member": false,
       "membershipType": "Residential Non-member",
+      "member": false,
       "members": [
         {
           "t": "",
@@ -46,12 +55,7 @@
       ]
     }
   ],
-  "geohash": "dp944myk4c0",
-  "pluscode": "HGC7+GGP Lake Geneva, Wisconsin",
-  "public": 0,
-  "bigSwimPier": 0,
-  "version": 1,
   "updatedOn": [
-    "2025-10-17T03:31:30.946Z"
+    "2026-12-26T03:48:17.963Z"
   ]
 }

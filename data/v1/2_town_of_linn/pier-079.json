@@ -1,7 +1,10 @@
 {
   "pier": "079",
   "version": "1",
-  "loc": "-88.483483,42.571088",
+  "loc": {
+    "longitude": -88.483483,
+    "latitude": 42.571088
+  },
   "geohash": "dp944tb6960",
   "pluscode": "HGC8+CJJ Lake Geneva, Wisconsin",
   "public": 0,
@@ -22,8 +25,9 @@
     },
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/N2205-Bonnie-Brae-Ln-Lake-Geneva-WI-53147/40741478_zpid/",
+      "zpid": "40741478_zpid"
     }
   },
   "owners": [
@@ -52,7 +56,6 @@
     }
   ],
   "updatedOn": [
-    "2025-10-17T03:31:30.928Z",
-    "2024-05-13T00:19:05.856Z"
+    "2026-12-26T03:33:47.176Z"
   ]
 }

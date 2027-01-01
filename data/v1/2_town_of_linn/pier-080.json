@@ -1,7 +1,10 @@
 {
   "pier": "080",
   "version": "1",
-  "loc": "-88.483809,42.570993",
+  "loc": {
+    "longitude": -88.483809,
+    "latitude": 42.570993
+  },
   "geohash": "dp944tb41b0",
   "pluscode": "86JHHGC8+9F",
   "public": 0,
@@ -22,8 +25,9 @@
     },
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/N2201-Bonnie-Brae-Ln-Lake-Geneva-WI-53147/40741476_zpid/",
+      "zpid": "40741476_zpid"
     }
   },
   "owners": [
@@ -52,7 +56,6 @@
     }
   ],
   "updatedOn": [
-    "2025-10-17T03:31:30.932Z",
-    "2023-11-22T02:26:44.994Z"
+    "2026-12-26T03:39:06.890Z"
   ]
 }

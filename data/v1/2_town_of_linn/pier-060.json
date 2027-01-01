@@ -1,31 +1,40 @@
 {
   "pier": "060",
-  "loc": "-88.466567,42.57455",
+  "version": "1",
+  "loc": {
+    "longitude": -88.466567,
+    "latitude": 42.57455
+  },
+  "geohash": "dp944ykwex0",
+  "pluscode": "HGFM+R97 Lake Geneva, Wisconsin",
+  "public": 0,
+  "bigSwimPier": 0,
   "property": {
     "association": "",
-    "established": "",
+    "established": null,
     "associationUrl": "",
     "tel": "",
+    "business": "",
+    "isMarina": 0,
+    "hasFood": 0,
     "address": {
       "street": "W3373 Snake Rd",
       "city": "Lake Geneva",
       "state": "WI",
       "zip": "53147"
     },
-    "business": "",
-    "isMarina": 0,
-    "hasFood": 0,
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/W3373-Snake-Rd-Lake-Geneva-WI-53147/40741769_zpid/",
+      "zpid": "40741769_zpid"
     }
   },
   "owners": [
     {
       "estateName": "Wychwood",
-      "member": true,
       "membershipType": "Benefactor",
+      "member": true,
       "members": [
         {
           "t": "",
@@ -38,12 +47,7 @@
       ]
     }
   ],
-  "geohash": "dp944ykwex0",
-  "pluscode": "HGFM+R97 Lake Geneva, Wisconsin",
-  "public": 0,
-  "bigSwimPier": 0,
-  "version": 1,
   "updatedOn": [
-    "2025-10-17T03:31:30.829Z"
+    "2026-12-26T02:29:24.782Z"
   ]
 }

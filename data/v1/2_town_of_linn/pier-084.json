@@ -1,31 +1,40 @@
 {
   "pier": "084",
-  "loc": "-88.485381,42.571088",
+  "version": "1",
+  "loc": {
+    "longitude": -88.485381,
+    "latitude": 42.571088
+  },
+  "geohash": "dp944myft40",
+  "pluscode": "HGC7+CRQ Lake Geneva, Wisconsin",
+  "public": 0,
+  "bigSwimPier": 0,
   "property": {
     "association": "Bonnie Brae",
-    "established": "1916",
+    "established": 1916,
     "associationUrl": "",
     "tel": "",
+    "business": "",
+    "isMarina": 0,
+    "hasFood": 0,
     "address": {
-      "street": "N2210 Alta Vista Dr",
+      "street": "2206 Alta Vista Dr",
       "city": "Lake Geneva",
       "state": "WI",
       "zip": "53147"
     },
-    "business": "",
-    "isMarina": 0,
-    "hasFood": 0,
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/2206-Alta-Vista-Dr-Lake-Geneva-WI-53147/2138637679_zpid/",
+      "zpid": "2138637679_zpid"
     }
   },
   "owners": [
     {
       "estateName": "",
-      "member": false,
       "membershipType": "Residential Non-member",
+      "member": false,
       "members": [
         {
           "t": "",
@@ -46,12 +55,7 @@
       ]
     }
   ],
-  "geohash": "dp944myft40",
-  "pluscode": "HGC7+CRQ Lake Geneva, Wisconsin",
-  "public": 0,
-  "bigSwimPier": 0,
-  "version": 1,
   "updatedOn": [
-    "2025-10-17T03:31:30.943Z"
+    "2026-12-26T03:47:24.759Z"
   ]
 }

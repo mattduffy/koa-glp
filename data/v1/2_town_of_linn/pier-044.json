@@ -1,7 +1,10 @@
 {
   "pier": "044",
   "version": "1",
-  "loc": "-88.455024,42.579726",
+  "loc": {
+    "longitude": -88.455024,
+    "latitude": 42.579726
+  },
   "geohash": "dp945pmhbs0",
   "pluscode": "HGHV+VXX Lake Geneva, Wisconsin",
   "public": 0,
@@ -22,8 +25,9 @@
     },
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/N2431-Forest-Rest-Ln-Lake-Geneva-WI-53147/40741859_zpid/",
+      "zpid": "40741859_zpid"
     }
   },
   "owners": [
@@ -44,7 +48,6 @@
     }
   ],
   "updatedOn": [
-    "2025-10-17T03:31:30.762Z",
-    "2024-05-12T23:59:37.410Z"
+    "2026-12-26T01:47:07.614Z"
   ]
 }

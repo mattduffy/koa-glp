@@ -1,7 +1,10 @@
 {
   "pier": "073",
   "version": "1",
-  "loc": "-88.479873,42.571979",
+  "loc": {
+    "longitude": -88.479873,
+    "latitude": 42.571979
+  },
   "geohash": "dp944tfzv80",
   "pluscode": "HGCC+Q3R Lake Geneva, Wisconsin",
   "public": 0,
@@ -22,13 +25,14 @@
     },
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/N2270-Folly-Ln-Lake-Geneva-WI-53147/40741849_zpid/",
+      "zpid": "40741849_zpid"
     }
   },
   "owners": [
     {
-      "estateName": "",
+      "estateName": "Stony Hollow",
       "membershipType": "Residential Non-member",
       "member": false,
       "members": [
@@ -44,7 +48,6 @@
     }
   ],
   "updatedOn": [
-    "2025-10-17T03:31:30.884Z",
-    "2024-05-13T00:11:06.291Z"
+    "2026-12-26T03:04:09.023Z"
   ]
 }

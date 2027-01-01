@@ -1,7 +1,10 @@
 {
   "pier": "061",
   "version": "1",
-  "loc": "-88.470064,42.573457",
+  "loc": {
+    "longitude": -88.470064,
+    "latitude": 42.573457
+  },
   "geohash": "dp944y60650",
   "pluscode": "HGFH+9XM Lake Geneva, Wisconsin",
   "public": 0,
@@ -22,8 +25,9 @@
     },
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/W3415-Snake-Rd-Lake-Geneva-WI-53147/40742867_zpid/",
+      "zpid": "40742867_zpid"
     }
   },
   "owners": [
@@ -44,7 +48,6 @@
     }
   ],
   "updatedOn": [
-    "2025-10-17T03:31:30.834Z",
-    "2024-05-13T00:06:01.660Z"
+    "2026-12-26T02:35:14.200Z"
   ]
 }

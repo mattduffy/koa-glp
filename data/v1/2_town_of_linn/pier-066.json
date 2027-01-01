@@ -1,31 +1,40 @@
 {
   "pier": "066",
-  "loc": "-88.475054,42.572782",
+  "version": "1",
+  "loc": {
+    "longitude": -88.475054,
+    "latitude": 42.572782
+  },
+  "geohash": "dp944wnkmv0",
+  "pluscode": "HGFF+4X8 Lake Geneva, Wisconsin",
+  "public": 0,
+  "bigSwimPier": 0,
   "property": {
     "association": "",
-    "established": "",
+    "established": null,
     "associationUrl": "",
     "tel": "",
+    "business": "",
+    "isMarina": 0,
+    "hasFood": 0,
     "address": {
-      "street": "",
+      "street": "W3577 Snake Rd",
       "city": "Lake Geneva",
       "state": "WI",
       "zip": "53147"
     },
-    "business": "",
-    "isMarina": 0,
-    "hasFood": 0,
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/W3577-Snake-Rd-Lake-Geneva-WI-53147/40742857_zpid/",
+      "zpid": "40742857_zpid"
     }
   },
   "owners": [
     {
       "estateName": "",
-      "member": false,
       "membershipType": "Residential Non-member",
+      "member": false,
       "members": [
         {
           "t": "",
@@ -38,12 +47,7 @@
       ]
     }
   ],
-  "geohash": "dp944wnkmv0",
-  "pluscode": "HGFF+4X8 Lake Geneva, Wisconsin",
-  "public": 0,
-  "bigSwimPier": 0,
-  "version": 1,
   "updatedOn": [
-    "2025-10-17T03:31:30.858Z"
+    "2026-12-26T02:45:42.042Z"
   ]
 }

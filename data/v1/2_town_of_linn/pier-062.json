@@ -1,31 +1,40 @@
 {
   "pier": "062",
-  "loc": "-88.472458,42.572659",
+  "version": "1",
+  "loc": {
+    "longitude": -88.472458,
+    "latitude": 42.572659
+  },
+  "geohash": "dp944y07dq0",
+  "pluscode": "HGFH+327 Lake Geneva, Wisconsin",
+  "public": 0,
+  "bigSwimPier": 0,
   "property": {
     "association": "",
-    "established": "",
+    "established": null,
     "associationUrl": "",
     "tel": "",
+    "business": "",
+    "isMarina": 0,
+    "hasFood": 0,
     "address": {
-      "street": "W3501 Snake Rd",
+      "street": "W3505 Snake Rd",
       "city": "Lake Geneva",
       "state": "WI",
       "zip": "53147"
     },
-    "business": "",
-    "isMarina": 0,
-    "hasFood": 0,
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/W3505-Snake-Rd-Lake-Geneva-WI-53147/338878715_zpid/",
+      "zpid": "338878715_zpid"
     }
   },
   "owners": [
     {
       "estateName": "Ashburton",
-      "member": true,
       "membershipType": "Benefactor",
+      "member": true,
       "members": [
         {
           "t": "",
@@ -38,12 +47,7 @@
       ]
     }
   ],
-  "geohash": "dp944y07dq0",
-  "pluscode": "HGFH+327 Lake Geneva, Wisconsin",
-  "public": 0,
-  "bigSwimPier": 0,
-  "version": 1,
   "updatedOn": [
-    "2025-10-17T03:31:30.839Z"
+    "2026-12-26T02:38:57.589Z"
   ]
 }

@@ -1,7 +1,10 @@
 {
   "pier": "077A",
   "version": "1",
-  "loc": "-88.482453,42.571223",
+  "loc": {
+    "longitude": -88.482453,
+    "latitude": 42.571223
+  },
   "geohash": "dp944tc5370",
   "pluscode": "86JHHGC9+F2",
   "public": 0,
@@ -15,15 +18,16 @@
     "isMarina": 0,
     "hasFood": 0,
     "address": {
-      "street": "",
+      "street": "N2204 Bonnie Brae Ln",
       "city": "Lake Geneva",
       "state": "WI",
       "zip": "53147"
     },
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/N2204-Bonnie-Brae-Ln-Lake-Geneva-WI-53147/40741761_zpid/",
+      "zpid": "40741761_zpid"
     }
   },
   "owners": [
@@ -31,11 +35,19 @@
       "estateName": "",
       "membershipType": "Residential Non-member",
       "member": false,
-      "members": []
+      "members": [
+        {
+          "t": "",
+          "f": "",
+          "m": "",
+          "l": "",
+          "s": "",
+          "hidden": 0
+        }
+      ]
     }
   ],
   "updatedOn": [
-    "2025-10-17T03:31:30.921Z",
-    "2023-11-22T02:22:58.279Z"
+    "2026-12-26T03:26:58.204Z"
   ]
 }

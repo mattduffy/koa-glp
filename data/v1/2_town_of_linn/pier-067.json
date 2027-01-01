@@ -1,31 +1,40 @@
 {
   "pier": "067",
-  "loc": "-88.47651,42.572389",
+  "version": "1",
+  "loc": {
+    "longitude": -88.47651,
+    "latitude": 42.572389
+  },
+  "geohash": "dp944wj65u0",
+  "pluscode": "HGCF+X95 Lake Geneva, Wisconsin",
+  "public": 0,
+  "bigSwimPier": 0,
   "property": {
     "association": "",
-    "established": "",
+    "established": null,
     "associationUrl": "",
     "tel": "",
+    "business": "",
+    "isMarina": 0,
+    "hasFood": 0,
     "address": {
       "street": "W3577 Snake Rd",
       "city": "Lake Geneva",
       "state": "WI",
       "zip": "53147"
     },
-    "business": "",
-    "isMarina": 0,
-    "hasFood": 0,
     "value": {
       "value": "",
-      "source": "",
-      "link": ""
+      "source": "Zillow",
+      "link": "https://www.zillow.com/homedetails/W3577-Snake-Rd-Lake-Geneva-WI-53147/40742857_zpid/",
+      "zpid": "40742857_zpid"
     }
   },
   "owners": [
     {
       "estateName": "House in the Woods",
-      "member": true,
       "membershipType": "Benefactor",
+      "member": true,
       "members": [
         {
           "t": "",
@@ -46,12 +55,7 @@
       ]
     }
   ],
-  "geohash": "dp944wj65u0",
-  "pluscode": "HGCF+X95 Lake Geneva, Wisconsin",
-  "public": 0,
-  "bigSwimPier": 0,
-  "version": 1,
   "updatedOn": [
-    "2025-10-17T03:31:30.863Z"
+    "2026-12-26T02:46:34.032Z"
   ]
 }
