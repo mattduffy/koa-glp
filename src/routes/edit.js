@@ -38,6 +38,12 @@ dotenv.config({
   processEnv: appEnv,
 })
 
+const attomEnv = {}
+dotenv.config({
+  path: path.resolve(appRoot, 'config/attom.env'),
+  processEnv: attomEnv,
+})
+
 function sanitize(param) {
   // fill in with some effective input scrubbing logic
   return param
@@ -310,6 +316,46 @@ async function hasFlash(ctx, next) {
   }
   await next()
 }
+
+router.get('attomApiKey-GET', '/api/get/attom/key', async (ctx) => {
+  const log = editLog.extend('GET-attomApiKey')
+  const error = editError.extend('GET-attomApiKey')
+  const newCsrfToken = ulid()
+  let body
+  if (!doTokensMatch(ctx)) {
+    ctx.cookies.set('csrfToken', newCsrfToken, { httpOnly: true, sameSite: 'strict' })
+    ctx.session.csrfToken = newCsrfToken
+    body = {
+      status: 'fail',
+      message: 'csrf tokens do not match',
+      csrfToken: newCsrfToken,
+    }
+    ctx.body = body
+  } else {
+    log('getting attom api key')
+    if (!attomEnv.API_KEY) {
+      error('failed to retrieve attom api key from config file.')
+      body = {
+        newCsrfToken,
+        status: 'fail',
+        msg: 'Failed to retrieve api key.',
+        key: null,
+      }
+    } else {
+      log('attom api key:', attomEnv.API_KEY)
+      body = {
+        newCsrfToken,
+        status: 'success',
+        message: 'api key',
+        attom_key: attomEnv.API_KEY,
+      }
+    }
+  }
+  log(body)
+  ctx.cookies.set('csrfToken', newCsrfToken, { httpOnly: true, sameSite: 'strict' })
+  ctx.session.csrfToken = newCsrfToken
+  ctx.body = body
+})
 
 router.post('newPoi-POST', '/new/poi', processFormData, async (ctx) => {
   const log = editLog.extend('POST-newPoi')
